@@ -80,6 +80,7 @@ def qs(b,s,al,be):
  al=max(al,st)
  ms=gen(b,s)
  if not ms:return -99999
+ ms.sort(key=lambda mv:-len(mv[1]))
  if not ms[0][1]:return al
  for mv in ms:
   p,v,k=do(b,mv);sc=-qs(b,-s,-be,-al);undo(b,mv,p,v,k)
@@ -97,7 +98,7 @@ def sr(b,s,d,al,be,pl):
  ms=gen(b,s)
  if not ms:return -99999+pl
  if d<=0:return qs(b,s,al,be)
- ms.sort(key=lambda mv:-len(mv[1]))
+ ms.sort(key=lambda mv:(0 if e and mv==e[3] else 1,-len(mv[1])))
  best=-INF;bm=None;fl=2
  for mv in ms:
   p,v,k=do(b,mv);sc=-sr(b,-s,d-1,-be,-al,pl+1);undo(b,mv,p,v,k)
